@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .error {
+        color: red;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.6.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-d8bbfa7a2f32acd848d12856c55043f8"}, "mark": {"type": "arc", "innerRadius": 80}, "encoding": {"color": {"field": "Gender", "legend": {"title": "Gender"}, "scale": {"range": ["#5C8B5E", "#87CEEB", "#FFD700", "#90EE90"]}, "type": "nominal"}, "theta": {"aggregate": "sum", "field": "Count", "title": "Count", "type": "quantitative"}, "tooltip": [{"field": "Gender", "type": "nominal"}, {"field": "Percentage", "format": ".1f", "type": "quantitative"}, {"field": "Count", "type": "quantitative"}]}, "height": 300, "title": "Ratio of all Titles by Author Gender", "width": 400, "$schema": "https://vega.github.io/schema/vega-lite/v5.6.1.json", "datasets": {"data-d8bbfa7a2f32acd848d12856c55043f8": [{"Gender": "female", "Count": 536, "Percentage": 57.88336933045356}, {"Gender": "male", "Count": 386, "Percentage": 41.68466522678186}, {"Gender": "NB", "Count": 4, "Percentage": 0.4319654427645789}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div class="error" style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

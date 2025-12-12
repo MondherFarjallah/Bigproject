@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head><script src="../assets/js/color-modes.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm//vega@5"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm//vega-lite@4.8.1"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm//vega-embed@6"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.6.1"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega@5.25.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.12.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.22.1"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.12.0"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+   
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Fantasy Genre">
+    <meta name="author" content="Erika Pistolesi">
+    <meta name="generator" content="0.112.5">
+    <title>Blog Template · Bootstrap v5.3</title>
+
+    <link rel="canonical" href="https://getbootstrap.com/docs/5.3/examples/blog/">
+
+<link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <style>
+  
+      .error {
+          color: red;
+      }
+    
+    @font-face {
+    font-family: "Spectral";
+    src: url("/Users/erypist/Desktop/sito/blog/Spectral/Spectral-Regular.ttf") format("ttf");
+   /* Imposta il percorso corretto del file del font */
+    /* Puoi specificare altri formati del font se necessario (es. woff, ttf) */
+  }
+
+  /* Applica il font al testo desiderato */
+  body {
+    padding-top: 80px;
+    margin: 0 5px;
+    background-color: black;
+    color: white;
+    text-align: justify;
+    /* Puoi impostare il font-family anche per altri elementi specifici, se necessario */
+  }
+    
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        user-select: none;
+      }
+      a{
+        font-size: large;
+        font-family: fantasy;
+        color: red;
+        justify-content: space-around;
+      }
+
+      p {
+        font-family: "EB Garamond", serif;
+        font-size: 20px;
+        color: white;
+    }
+   
+  /* Applica il font ai titoli */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: fantasy;
+    color: aliceblue;
+    margin-top: 30px;
+    /* Puoi aggiungere altri stili per la formattazione dei titoli, se necessario */
+  }
+  #Intro h2 {
+  margin-bottom: 30px;
+}
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+
+
+      .b-example-vr {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 100vh;
+      }
+      .mask-custom {
+        backdrop-filter: blur(14px);
+        background-color: rgba(165,157,170,0.4);
+      }
+      .bi {
+        vertical-align: -.125em;
+        fill: currentColor;
+      }
+
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+        color: white;
+      }
+
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        color: aliceblue;
+       
+      }
+      
+      .bg-dark {
+        --bs-bg-opacity: 50;
+        background-color: rgba(var(--bs-dark-rgb),var(--bs-bg-opacity))!important;
+        position: initial;
+        justify-content: space-around;
+    }
+      .btn-bd-primary {
+        --bd-violet-bg: #712cf9;
+        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+
+        --bs-btn-font-weight: 600;
+        --bs-btn-color: var(--bs-white);
+        --bs-btn-bg: var(--bd-violet-bg);
+        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-hover-color: var(--bs-white);
+        --bs-btn-hover-bg: #6528e0;
+        --bs-btn-hover-border-color: #6528e0;
+        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-active-color: var(--bs-btn-hover-color);
+        --bs-btn-active-bg: #5a23c8;
+        --bs-btn-active-border-color: #5a23c8;
+      }
+      .bd-mode-toggle {
+        z-index: 1500;
+      }
+      .title {
+      font-family: fantasy;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 50px;
+      text-align: center;
+      z-index: 2;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .title-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      z-index: -1;
+    }
+    
+    .overlay-container {
+      position: relative;
+      overflow: hidden;
+      height: 500px;
+    }
+    .overlay-rectangle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%; 
+      height: 100px; 
+      background-color: rgba(0, 0, 0, 0.5); 
+      z-index: 1; 
+    }
+    .parallax-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        opacity: 0.8; /* Opzionale: per regolare la trasparenza dell'immagine di sfondo */
+    }
+    .parallax-container {
+        position: relative;
+        height: 400px;
+        overflow: hidden;
+    }
+    .centered-text {
+    text-align: center;
+  }
+
+  .navbar-brand img {
+    width: 300px; /* Imposta la larghezza desiderata in pixel */
+    /* Se desideri anche ridimensionare l'altezza proporzionalmente, puoi utilizzare 'auto' per la larghezza */
+    /* width: 50px; height: auto; */
+  }
+  .chart-container {
+    width: 100px; /* Imposta la larghezza desiderata */
+    height: 200px; /* Imposta l'altezza desiderata */
+    /* Puoi utilizzare altri stili per la formattazione, se necessario */
+  }
+  .parallax-container p{
+    color: black;
+  }
+  .left-text{
+    text-align: left;
+    margin-bottom: 5px;
+  }
+  .text-container p{
+  text-align: justify;
+}
+.chart-container {
+  width: 300px;
+  height: 200px;
+}
+
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  background-color: coral;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #ff704d; /* Cambia il colore al passaggio del mouse */
+}
+
+button:focus {
+  outline: none; /* Rimuove la selezione con il focus */
+}
+/* Stile per il navbar nero */
+.navbar {
+  background-color: #000000;
+}
+
+/* Stile per il colore dei link nel menu a tendina */
+.dropdown-menu a {
+  color: #ffffff;
+}
+
+/* Stile per il colore dei link nel resto del navbar */
+.navbar-nav .nav-link {
+  color: #ffffff;
+}
+
+/* Stile per il colore dei link al passaggio del mouse nel resto del navbar */
+.navbar-nav .nav-link:hover {
+  color: #f5f5f5;
+}
+#about-us {
+  display: flex;
+  justify-content: space-around;
+}
+
+.about-person {
+  text-align: center;
+  margin-bottom: 30px;
+  max-width: 300px; /* Imposta la larghezza massima per evitare che il testo diventi troppo largo */
+}
+
+.about-person img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px; /* Aggiungi un margine inferiore all'immagine */
+}
+
+.about-person h3 {
+  font-size: 20px;
+  margin-top: 10px;
+}
+
+.about-person p {
+  font-size: 20px;
+}
+.fadeIn-on-scroll {
+    opacity: 0; /* Il testo è inizialmente nascosto */
+    transform: translateY(20px); /* Sposta il testo di 20px verso il basso (puoi regolare il valore) */
+    transition: opacity 1s ease, transform 1s ease; /* Aggiungi transizioni per un effetto più fluido */
+}
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+    </style>
+    
+    
+    <!-- Custom styles for this template -->
+    <link href="https://fonts.googleapis.com/css?family=Playfair&#43;Display:700,900&amp;display=swap" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="./sito/blog/blog.css" rel="stylesheet">
+
+      <!--navbar new-->
+  </head>
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-nav">
+      
+        <div class="container">
+          <!-- Logo a sinistra -->
+          <a class="navbar-brand" href="#">
+            <img src="../img/logoMaster.png" alt="Logo del tuo sito">
+          </a>
+          <!-- Bottone per la tendina -->
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <!-- Contenuto del menu a tendina -->
+          <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav ms-auto">
+              <!-- Resto del menu come prima -->
+              <li class="nav-item"><a class="nav-link text-white" href="#the-word">The Word</a></li>
+              <li class="nav-item dropdown">
+                
+                <a class="nav-link dropdown-toggle text-white" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Chapter
+                </a>
+                <ul class="dropdown-menu bg-dark" aria-labelledby="navbarDropdownMenuLink">
+                  <li><a class="dropdown-item text-white" href="#chapter-one">Chapter One</a></li>
+                  <li><a class="dropdown-item text-white" href="#chapter-two">Chapter Two</a></li>
+                  <li><a class="dropdown-item text-white" href="#chapter-three">Chapter Three</a></li>
+                  <li><a class="dropdown-item text-white" href="#chapter-four">Chapter Four</a></li>
+                  <li><a class="dropdown-item text-white" href="#chapter-five">Chapter Five</a></li>
+                  <li><a class="dropdown-item text-white" href="#chapter-six">Chapter Six</a></li>
+                  <li><a class="dropdown-item text-white" href="#chapter-seven">Chapter Seven</a></li>
+                  <li><a class="dropdown-item text-white" href="#chapter-eight">Chapter Eight</a></li>
+                  <!-- Aggiungi qui gli altri capitoli fino all'otto -->
+                </ul>
+              </li>
+              
+              <li class="nav-item"><a class="nav-link text-white" href="#interview">Interview</a></li>
+              <li class="nav-item"><a class="nav-link text-white" href="#about-us">About Us</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+   
+    
+  </header>
+  
+  
+          
+  </header>
+<body>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <script>
+   $(document).ready(function() {
+    // Nascondi tutti i grafici tranne il primo all'avvio per ciascuna sezione
+    $('#chapter-two .chart:not(:first)').hide();
+    $('#chapter-three .chart:not(:first)').hide();
+    $('#chapter-four .chart:not(:first)').hide();
+    $('#chapter-five .chart:not(:first)').hide();
+    $('#chapter-six .chart:not(:first)').hide();
+    $('#chapter-seven .chart:not(:first)').hide();
+  
+    // Quando si fa clic sul pulsante "next" per ciascuna sezione
+    $('#chapter-two #nextButton').click(function() {
+      var visibleChart = $('#chapter-two .chart:visible');
+      visibleChart.hide();
+      if (visibleChart.next().length) {
+        visibleChart.next().show();
+      } else {
+        $('#chapter-two .chart:first').show();
+      }
+    });
+    $('#chapter-three #nextButton').click(function() {
+        var visibleChart = $('#chapter-three .chart:visible');
+        visibleChart.hide();
+        if (visibleChart.next().length) {
+          visibleChart.next().show();
+        } else {
+          $('#chapter-three .chart:first').show();
+        }
+      });
+    
+      $('#chapter-four #nextButton').click(function() {
+        var visibleChart = $('#chapter-four .chart:visible');
+        visibleChart.hide();
+        if (visibleChart.next().length) {
+          visibleChart.next().show();
+        } else {
+          $('#chapter-four .chart:first').show();
+        }
+      });
+    
+      $('#chapter-five #nextButton').click(function() {
+        var visibleChart = $('#chapter-five .chart:visible');
+        visibleChart.hide();
+        if (visibleChart.next().length) {
+          visibleChart.next().show();
+        } else {
+          $('#chapter-five .chart:first').show();
+        }
+      });
+    
+      $('#chapter-six #nextButton').click(function() {
+        var visibleChart = $('#chapter-six .chart:visible');
+        visibleChart.hide();
+        if (visibleChart.next().length) {
+          visibleChart.next().show();
+        } else {
+          $('#chapter-six .chart:first').show();
+        }
+      });
+      $('#chapter-seven #nextButton').click(function() {
+        var visibleChart = $('#chapter-seven .chart:visible');
+        visibleChart.hide();
+        if (visibleChart.next().length) {
+          visibleChart.next().show();
+        } else {
+          $('#chapter-seven .chart:first').show();
+        }
+      });
+    });
+    </script>
+  <!-- THIS IS THE SCRIPT FOR ONE OPTION, NOT FOR GRAPH -->
+  <script>
+    window.addEventListener("scroll", function() {
+      const parallax = document.querySelector(".parallax-image");
+      let offset = window.pageYOffset;
+      parallax.style.backgroundPositionY = offset * 0.7 + "px"; 
+    });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    // Aggiungi l'evento di scroll alla finestra
+    window.addEventListener("scroll", fadeInOnScroll);
+});
+
+function fadeInOnScroll() {
+    var fadeInElement = document.querySelector(".fadeIn-on-scroll");
+    var scrollPosition = window.scrollY;
+    var elementPosition = fadeInElement.offsetTop;
+
+    // Controlla se l'elemento è nella visualizzazione
+    if (scrollPosition + window.innerHeight > elementPosition) {
+        fadeInElement.style.opacity = "1";
+        fadeInElement.style.transform = "translateY(0)";
+    }
+}
+  </script>
+  <!-- THIS IS THE SCRIPT FOR GRAPH 1 -->
+
+<!-- <nav class="navbar navbar-dark bg-dark" style="justify-content: space-around;">
+   Navbar content 
+  <a class="nav-item navbar-dark bg-dark" href="#">The World</a>
+    <a class="nav-item navbar-dark bg-dark" href="#">Chapter One</a>
+    <a class="nav-item navbar-dark bg-dark" href="#">Chapter Two</a>
+    <a class="nav-item navbar-dark bg-dark" href="#">Chapter Three</a>
+    <a class="nav-item navbar-dark bg-dark" href="#">Chapter Four</a>
+    <a class="nav-item navbar-dark bg-dark" href="#">The end</a>
+    <a class="nav-item navbar-dark bg-dark" href="#">About Us</a>
+</nav> -->
+
+
+
+  <!--  <div class="nav-scroller py-1 mb-3 border-bottom">
+    <nav class="nav nav-underline justify-content-between"> 
+      
+    Qua inizia il background-->
+<!--<div class="bg-image" style="background-image: url('../img/img2.jpg'); background-repeat: no-repeat; background-size: cover; height: 100vh;">-->
+<!--<div class="mask" style="background-color: rgba(0, 0, 0, 0.6);"> -->
+  <div class="container-fluid overlay-container">
+    <!-- Div opaco rettangolare sopra l'immagine -->
+    <div class="title-overlay" style="background-image: url(../img/img1.jpg);"></div>
+
+    <!-- Il resto del contenuto della tua pagina, ad esempio il titolo -->
+    <div class="overlay-rectangle"></div>
+    <div class="container">
+      <div class="title">
+        Fantasy Genre: The exploration of a story
+      </div>
+    </div>
+  </div>
+  
+<!-- first part-->
+
+<div class="container">
+  <div class="row justify-content-center">
+  <div class="col-lg-12">
+<div>
+  <section id="the-word">
+    <div class="row g-5">
+      <div class="col-md-6">
+    <h2 class="pb-4 mb-4  border-bottom" style="font-family: fantasy;">
+        Introductions
+        </h2>
+        </div>
+      </div>
+        <article>
+          <div>
+          <p>Historically, Fantasy has always been part of humankind: every culture around the globe has its own myths and legends!
+            The Fantasy genre has also been a way to shift away from societal boundaries as an example: Lewis Caroll, breaking the codes during the Victorian age with Alice in Wonderland (1865), A book with a female protagonist living an adventure without male supervision. 
+            Fantasy has also managed to shift from a literary genre traditionally marketed towards children, to a genre in massive expansion, englobing different subtopics and addressed to a variety of readers.
+            Our research shows that Fantasy is diverse, and is still different than the norm! especially on gender gaps.
+            The sad part is: while conducting our research, especially the google trend part, continental gaps in the consumption of Fantasy were found, which mean that many people around the globe are not able to consume this amazing genre, and be carried by a world of dreams!
+            We started with the end, hopefully you enjoy this adventure, the exploration of an unconventional topic, in an unconventional manner. 
+            
+                </p>
+              </div>
+          </article>
+    <div style="text-align: center; margin-bottom: 50px;">
+      <p> This is the tale, of an adventure, to be more precise, a Data adventure. You are about to embark on a journey with the Data Rangers, a team of three adventurers united by fate and in purpose: Erika the Scripter 🧚‍♂️, Mondher the Trender 🧛‍♂️ and Paolo the Planner 🧙‍♂️</p>
+    </div>
+  </section>
+<!--start intro-->
+
+
+<div class="container-fluid parallax-container">
+  <!-- Immagine di sfondo per l'effetto Parallax -->
+<div class="parallax-image" style="background-image: url(../img/img8.jpeg);">
+
+
+<div class="container-fluid parallax-container">
+<!-- Immagine di sfondo per l'effetto Parallax -->
+<div class="parallax-image" style="background-image: url(../img/img8.jpeg);"></div>
+
+<!-- Contenitore per il contenuto della pagina -->
+</div>
+</div>
+</div>
+  
+
+
+<!-- Contenitore per il contenuto della pagina -->
+
+<div class="container">
+<div class="row justify-content-center">
+<div class="col-lg-12">
+<hr>
+<div>
+<section id="chapter-one">
+  <div class="row g-5">
+    <div class="col-md-6">
+      <h2 style="font-family: fantasy;">Chapter One</h2>
+      <h3 class="pb-4 mb-4 border-bottom" style="font-family: fantasy;">
+        The Mission, in the other words: The What
+      </h3>
+      </div>
+      </div>
+    </section>
+      </div>
+
+      <article class="blog-post">
+    
+        <p>It was a sunny day in the town of Veribigodatto, a major hub for Data adventurers located in the center of the Unipi kingdom. A perfect day for our Data Rangers, who decided to head towards the R Square, and grab a  LogLog Coffee, a local specialty.  Upon taking a sip of this delicious beverage, the Rangers were surprised by the arrival of a messenger, carrying a very important missive, bearing the seal of the Data Guild Master. It was time to go, the Data Rangers had been summoned.
+          Upon arriving at “The” not so secret Guild lair, the Rangers met the Guild Master, the most revered data wizard of the country. They received the following mission:
+          </p>
+          <div class="centered-text">
+            <p><em>Dear Rangers,</p>
+            <p>The Imperator of Unipi has received the following news: </p>
+           <p> In the United States, Fantasy book sales grew by 45.3% in 2021 compared to 2020, which was the largest increase among all genres aside from graphic novels <a href="https://wordsrated.com/author-demographics-statistics/" target="_blank"> (Wordpress, 2022)</a>.</p>
+            <p>As of 2021, 50.45% of authors within the US are women and 49.55% of authors are men <a href="https://wordsrated.com/fantasy-book-sales-statistics/" target="_blank">(Wordsrated.com, 2023) </a>.</p>
+            
+            <p>The number of female writers in Italy is increasing more and more <a href="https://libreriamo.it/libri/aumentano-sempre-piu-le-donne-scrittrici/" target="_blank">(Libreriamo.it, 2018) </a> .</p>
+           <p> I require an exploration of the phenomenon, find what you can, and present me some results.</p>
+            <p>You’ll be rewarded, the realm needs you. </em></p>
+            <div class="left-text" style="margin-bottom: 50px;"> 
+              <p> Our Heroes had no other choice, but to accept the quest, as the kingdoms’ wealth, was mainly coming from literature and information trade, gathered by the prominent Data Guild.
+              After many challenges, the Three Rangers headed towards the Goodreads Monastery, which had the most reliable library in the province. After managing to break the Captcha spell with a Scrapping alchemy circle, the adventurers successfully gathered substantial intel on Fantasy books, that would help them in their quest. 
+              Once the secret data was cleaned and prepared for visual extraction, it was time to achieve the mission given by the Imperator. Soon the Rangers would come home, and celebrate their victory in the Great Halls of the Guild. So they hoped for… 
+              </p></div>
+          </div>
+        </div>
+        </article>
+
+    <div class="container-fluid parallax-container">
+          <!-- Immagine di sfondo per l'effetto Parallax -->
+        <div class="parallax-image" style="background-image: url(../img/img7.jpeg);">
+        
+        
+        <div class="container-fluid parallax-container">
+        <!-- Immagine di sfondo per l'effetto Parallax -->
+        <div class="parallax-image" style="background-image: url(../img/img7.jpeg); "></div>
+        
+        <!-- Contenitore per il contenuto della pagina -->
+        </div>
+        </div>
+        </div>
+
+<!--Sec cap-->
+<section id="chapter-two">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6">
+        <h2 style="font-family: fantasy;">Chapter Two</h2>
+        <h3 class="pb-4 mb-4 border-bottom" style="font-family: fantasy;">Evolution of the Fantasy library</h3>
+        <p>Upon reading the Data magic scroll, the Rangers noticed two mysterious lines, showing that the Goodreads Monastery library’s shelves were filled with Fantasy books and that new Fantasy Sorcerers appeared over the century.</p>
+        <p>Especially since 1990, the decade of the Rangers birth.</p>
+      </div>
+      <div class="col-lg-6 mb-3" style="margin-top: 50px; margin-bottom: 50px;">
+        <div id="chart-container">
+          <div class="chart visible">
+            <h3> Magic Linecharts</h3>
+            <div id="vis7"></div>
+          </div>
+          <div class="chart">
+            <h3> Magic Linecharts</h3>
+            <div id="vis10"></div>
+          </div>
+          </div>
+          <button id="nextButton" style="margin-bottom: 20px;">next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+</section>
+      <!-- THIS IS THE GRAPH THAT WORK WITH JS FILE IN FOOTER I SPECIFY THE FOLDER-->
+    <!-- <div class="container">
+        <div class="row g-5 justify-content-end" >
+            <div class="col-sm-5 text-right">
+              <div id="vis3"></div>
+             </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="row g-5 justify-content-end" >
+            <div class="col-sm-5">
+              <div id="vis4"></div>
+             </div>
+        </div>
+      </div>
+      <div>
+      </div>--> 
+      🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚🧚
+      <section id="chapter-three">
+        <div class="container" style="margin-top: 50px; margin-bottom: 50px;">
+          <div class="row g-5">
+            <div class="col-lg-6 order-lg-2">
+              <h2 style="font-family: fantasy;">Chapter Three</h2>
+              <h3 class="pb-7 mb-7 border-bottom" style="font-family: fantasy;">Who is responsible?</h3>
+              <p>Our Heroes were flabbergasted! Who is responsible? Who are the main Authors that contributed the most to this increase? After invoking the Sacred Bar-Chart, the answer revealed itself: 
+                Although the Sacred Bar-Chart unveiled one secret, another question remained unanswered, does quantity really rhyme with popularity?
+                The Sacred Bar-Chart was invoked once more, and fulfilled its purpose:
+                quantity does not rhyme with popularity (The third click brings a surprise).
+              </p>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+              <div id="chartContainerThree">
+                <div class="chart visible mb-4">
+                  <h3> Popularity Magic Barcharts</h3>
+                  <div id="vis19"></div>
+                </div>
+                
+                <div class="chart mb-4">
+                  <h3> Popularity Magic Barcharts</h3>
+                  <div id="vis4"></div>
+                </div>
+             
+                <div class="chart mb-4">
+                  <h3> Popularity Magic Barcharts</h3>
+                  <div id="vis3" ></div>
+                </div>
+              </div>
+              
+                <button id="nextButton">next</button>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      
+      
+      
+      
+  
+<div class="container-fluid parallax-container">
+          <!-- Immagine di sfondo per l'effetto Parallax -->
+ <div class="parallax-image" style="background-image: url(../img/img6.jpeg);">
+
+        
+<div class="container-fluid parallax-container">
+  <!-- Immagine di sfondo per l'effetto Parallax -->
+  <div class="parallax-image" style="background-image: url(../img/img6.jpeg);"></div>
+
+
+</div>
+</div>
+</div>
+
+<section id="chapter-four">
+  <div class="row g-5 justify-content-start">
+    <div class="col-lg-6">
+    <h2 style="font-family: fantasy;">Chapter Four</h2>
+    <h3 class="pb-4 mb-4 border-bottom" style="font-family: fantasy;"> Remembering what the imperator asked: Ratios in Fantasy</h3>
+ 
+       <p>The Data Rangers remembered the Imperators’ request, it was time to explore the Gender attribute of the Authors(also known as Fantasy sorcerers), found in the Goodreads Monastery. It was time for our adventurers to witness if Fantasy follows general patterns or if Fantasy has a will of its own.
+        Before starting the ritual of extraction, our heroes decided to proceed carefully as they learned a valuable lesson: quantity can be deceiving. They decided to use two “Data Extracting Donuts”, an underestimated item, one for “the ratio of all titles by author gender”, and the second one for “the ratio of Unique Author Gender”.
+        
+        The items designed  by one of the most prominent engineers in town, allowed the Data Rangers to draw the following conclusion: Fantasy follows general patterns, but with a bigger gap. Not only that! Our Heroes were able to make another conclusion, as expected, one of the donuts reflected another phenomenon: Male authors reduce the gap by publishing a slightly higher amount of books.
+        
+        The Rangers realized that the Magical algorithm required to activate the “Data Extracting Donuts” was more powerful than expected , and could be used to extract more Data. Another Donut was used, the “Ratio of Reviews by Gender” was magically extracted and stored, followed by the invocation  of a Sacred Bar-Chart, and the Average Rating by Gender revealed itself.
+        
+        Surprisingly the “Ratio of Reviews by Gender” was very similar to the “ratio of Unique Author Gender” ,and the Average results were almost identical, suggesting that there is not a significant difference in the public appreciation of the Book’s according to Gender.
+        </p>
+         
+         </div>
+             <!-- Grafico 5 -->
+             <div class="col-lg-6 order-lg-1" style="margin-top: 30px;">
+              <!-- Grafico 5 -->
+              <div id="chartContainerFour">
+                <div class="chart visible">
+                  <h3> New Magic Donuts:</h3>
+                  <div id="vis14"></div>
+                </div>
+                <div class="chart">
+                  <h3> New Magic Donuts:</h3>
+                  <div id="vis6"></div>
+                </div>
+                <div class="chart">
+                  <h3> New Magic Donuts:</h3>
+                  <div id="vis5"></div>
+                </div>
+              </div>
+        
+              <button id="nextButton">next</button>
+            </div>
+          </div>
+        
+          <!-- Aggiungi il grafico vis13 dopo il blocco dei grafici raggruppati -->
+          <div class="row g-5 justify-content-end">
+            <div class="col-lg-6" style="margin-top: -450px; margin-bottom: 50px;">
+              <h3> Magic Barchart</h3>
+              <div id="vis13"></div>
+            </div>
+          </div>
+        </section>
+ 🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️🧙‍♂️
+ 
+ 
+ <section id="chapter-five">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-6 order-lg-1">
+        <!-- Grafico -->
+        <div id="chartContainerFive">
+          <div class="chart visible">
+            <!-- Contenuto del primo grafico -->
+            <h3> As new Shapes materialized:</h3>
+            <!-- Includi qui il codice HTML del primo grafico -->
+            <div id="vis8"></div>
+          </div>
+          <div class="chart">
+            <!-- Contenuto del secondo grafico -->
+            <h3> As new Shapes materialized:</h3>
+            <!-- Includi qui il codice HTML del secondo grafico -->
+            <div id="vis9"></div>
+          </div>
+          <div class="chart">
+            <!-- Contenuto del terzo grafico -->
+            <h3> As new Shapes materialized:</h3>
+            <!-- Includi qui il codice HTML del terzo grafico -->
+            <div id="vis11"></div>
+          </div>
+          <div class="chart">
+            <!-- Contenuto del quarto grafico -->
+            <h3> As new Shapes materialized:</h3>
+            <!-- Includi qui il codice HTML del quarto grafico -->
+            <div id="vis12"></div>
+          </div>
+        </div>
+
+        <button id="nextButton">next</button>
+      </div>
+
+      <div class="col-lg-6 order-lg-2 justify-content-start align-items-center">
+        <!-- Testo dell'articolo -->
+        <h2 style="font-family: fantasy;">Chapter Five</h2>
+        <h3 class="pb-4 mb-4 border-bottom" style="font-family: fantasy;">Is it enough? Following a time-line</h3>
+
+        <p>Would those results satisfy the Imperator and the Data Guild master? Probably not. Our Heroes knew that their fate and perspective of glory were at stake. As the quest continued and the reserves of LogLog Coffee were almost empty, The Heroes remembered the mysterious lines on the Data magic scroll, it was Trends. With what they had learned so far: mainly that illustrating an event from different angles, can bring more insights; The Rangers decided to investigate the evolution of Gender representation in the Fantasy timeline, When did it happen? When did the Fantasy Sorcerers emerge as force to reckon with?
+          After joining their forces and concentrating their Data Chi in the palms of their hands, a beam of energy materialized, two Mystical Line-Charts appeared, but our Heroes had used too much Data Chi, indeed with all the experience they had accumulated, they unlocked without knowing it: the Mythical Layered Histogram of Doom.
+          The Rangers were exhausted, but happy that their effort allowed them to extract valuable information, The Mystical Line Charts and the Mythical Layered Histograms of Doom, allowed them to discover that the 90’s, 2005 and 2019 were turning points in the Fantasy Book market as well as for Female Fantasy authors.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- Parallax-->
+ <div class="container-fluid parallax-container">
+
+<div class="parallax-image" style="background-image: url(../img/img15.png);">
+
+
+<div class="container-fluid parallax-container">
+
+<div class="parallax-image" style="background-image: url(../img/img15.png);"></div>
+
+</div>
+</div>
+</div>   
+</div> 
+
+<section id="chapter-six">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 order-lg-1">
+        <!-- Testo dell'articolo -->
+        <h2 style="font-family: fantasy;">Chapter Six</h2>
+        <h3 class="pb-4 mb-4 border-bottom" style="font-family: fantasy;">When it gets too complicated, go back to the basics: What are the books about?</h3>
+
+        <p>Galvanized by their new powers, blinded by their will to please the Imperator and bring glory and fame upon the Guild and themselves, the Data Rangers decided to tackle the ambitious task of labeling the books according to their topic.
+          After days and days of effort, they realized: it would not be so easy. After trying everything from Dark Topic Modeling models to Elemental Clustering Techniques on documents, our Heroes fell into despair, maybe the models could not address Fantasy words? Maybe their text documents were too small? Maybe they were not enough? When the light started to fade, and darkness emerged, a pigeon, delivering a message appeared. Prior to their departure the Rangers had met with a mysterious Sage, to seek for guidance. In the message, one sentence: ‘Believe in Keywords’. Suddenly, The Scripter, The Trender and The Planner looked at each other and said: ”If we select specific words, and they appear in the Fantasy Book, it means it talks about it right?”.
+          Motivated by the new plan, the Rangers selected specific words, focused their Data Chi, and unleashed their Power!
+
+          With this, the Imperator and the Guild Master would be able to witness the evolution and the differences in usage of Keywords, and therefore Topics.
+        </p>
+      </div>
+      <div class="col-lg-6 order-lg-2">
+        <!-- Grafico -->
+        <div id="chartContainerSix" style="margin-top: 50px;">
+          <div class="chart visible">
+            <h3> Click on the Labels:</h3>
+            <!-- Contenuto del primo grafico -->
+            <div id="vis15"></div>
+           
+          </div>
+          <div class="chart">
+            <!-- Contenuto del secondo grafico -->
+            <div id="vis16"></div>
+            <h3> Click on the Labels:</h3>
+          </div>
+          <div class="chart">
+            <h3> Click on the Labels:</h3>
+            <!-- Contenuto del terzo grafico -->
+            <div id="vis17"></div>
+          </div>
+          <div class="chart">
+          
+            <!-- Contenuto del quarto grafico -->
+            <div id="vis18"></div>
+            <h3> Changes a Magic charts:</h3>
+          </div>
+        </div>
+
+        <button id="nextButton">next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️🧛‍♂️
+
+<section id="chapter-seven">
+  <div class="row g-4 justify-content-end">
+    <div class="col-lg-7">
+      <div class="chart-container" style="margin-top: 20px;">
+   
+        <div class="chart visible">
+          <h3> Magic Donuts</h3>
+          <div id="vis2"></div>
+        </div>
+        <div class="chart">
+          <h3> Magic Donuts</h3>
+          <div id="vis1"></div>
+        </div>
+        <button id="nextButton">next</button>
+      </div>
+      <div id="vis" style="margin-top: 250px;"></div>
+      <h3> Magic Trend Series</h3>
+    </div>
+    
+    <div class="col-lg-5">
+      <h2 style="font-family: fantasy;">Capitolo Seven</h2>
+      <h3 class="pb-4 mb-4 border-bottom" style="font-family: fantasy;">The power of Saga.</h3>
+
+      <p>As the Heroes knew their quest was coming to an end, a last interesting fact remained to be explored: several books appear to be in a Saga. Fortunately, they had two “Data Extracting Donuts” left, one to capture the ratios of Reviews of the Sagas vs not in a Saga, and the other one to accomplish the same operation, without the Fantasy Titan: Harry Potter.
+        
+        Interesting, The Titan was less powerful than expected.
+        
+        With the Sagas unlocked, the Rangers decided to use the little power they had left to infuse the Magic Map of Altair: Kingdoms with the highest interest rate in selected Sagas, according to the Google Crystal Ball, were extracted. 
+        
+        It was a success, and it was time to head home, the Rangers knew, that no matter the outcome it would have been a Fantastic story.
+        
+        The rest is yet to be written… 
+      </p>
+
+    
+    <div class="col-lg-6">
+      <div class="chart-container" style="margin-top: 50px; margin-bottom: 50px;">
+        <h3>Magic World Map</h3>
+        <div id="redmap"></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="chapter-eight">
+  <div class="blog-post" style="margin-top: 300px">
+    <h2 style="font-family: fantasy;">Chapter Eight</h2>
+    <h3 class="pb-4 mb-4 border-bottom" style="font-family: fantasy;">Conclusion</h3>
+
+    <p style="text-align: center;">Historically, Fantasy has always been part of humankind: every culture around the globe has its own myths and legends!
+      The Fantasy genre has also been a way to shift away from societal boundaries as an example: Lewis Caroll, breaking the codes during the Victorian age with Alice in Wonderland (1865), A book with a female protagonist living an adventure without male supervision.
+      Fantasy has also managed to shift from a literary genre traditionally marketed towards children, to a genre in massive expansion, encompassing different subtopics and addressed to a variety of readers.
+      Our research shows that Fantasy is diverse, and is still different than the norm! Especially on gender gaps.
+      The sad part is: while conducting our research, especially the Google Trend part, continental gaps in the consumption of Fantasy were found, which means that many people around the globe are not able to consume this amazing genre, and be carried by a world of dreams!
+      We started with the end, hopefully you enjoy this adventure, the exploration of an unconventional topic, in an unconventional manner.
+      🧚‍♂️ 🧚‍♂️ 🧚‍♂️
+    </p>
+  </div>
+</section>
+
+<div class="img" style="text-align: center;">
+  <img src="../img/a88c75e97daa6f1834a17dcdd68eb514.gif" alt="GIF animata" width="1200" height="500">
+</div>
+<section id="interview">
+  <div class="blog-post" style="margin-top: 50px">
+  <h2  style="font-family: fantasy; ">Interview</h2>
+  <h3 class="pb-4 mb-4 border-bottom" style="font-family: fantasy;">Michele Bellone</h3>
+
+  <p>Michele Bellone is a scientific journalist and editorial curator for Codice Edizioni. In his book <em>Incanto</em>, he combines the themes of science and fantasy, exploring the role of science by investigating the archetypes of fantasy narrative.</p>
+<p><b>1. How has fantasy fiction changed in the world of publishing?</b></p>
+<p>I'm more focused on other areas, but I would say it changed after the boom of Harry Potter and The Lord of the Rings, especially after the release of the films. One channel that I believe has contributed significantly to the fantasy genre is TikTok. It became a true phenomenon that generated growth in fantasy, thanks to its representation of fantasy and romance. It seems that this representation has led to continuous growth.</p>
+<p><b>2. What forms of entertainment provide users with a deeper experience of the fantasy world?</b></p>
+<p>It's hard to say, but if we look at the largest cultural industry, it's the gaming industry. I'm not sure how much of it is dedicated to fantasy, but there are massive productions like DragonAge and many other games inspired by D&D. As for the most transversal medium, I would say films and TV series. Take Game of Thrones, for example, which involved a larger audience, not only fantasy enthusiasts. Books definitely lead the way, considering Bezos' decision to invest a lot of money in The Lord of the Rings series production. He must have seen something promising in the genre. Books are undoubtedly the driving force, while TV series and films amplify their popularity. The situation is slightly different for video games; it's a broader market, but those who play fantasy games are already enthusiasts. It will be interesting to see the impact of George R.R. Martin's latest book on the audience and the editorial approach.</p>
+<p><b>3. How is the fantasy genre perceived in Italian publishing?</b></p>
+<p>Italian fantasy is not very well represented; it's still finding its path. However, there is an important Italian author, Licia Troisi, who is well-known even abroad. Other authors are trying to emerge (this also applies to science fiction). There are attempts and experiments; for example, Mondadori is investing in the genre, starting with "Brancalonia," which began as a role-playing game. They are betting heavily on Italian fantasy, the "Spaghetti Fantasy," and they want to promote it on an editorial level. However, the publishing industry came later compared to role-playing games. Over the last few years, the genre has become more accepted, and there is more talk about it, but classic fantasy is still influenced by the Anglo-American genre.</p>
+<p><b>4. We read a preview of your book "Incanto" and one part intrigued us: can science generate fantasy, and can fantasy stimulate reflections on science? How can these two worlds coexist or influence each other?</b></p>
+<p>Regarding science influencing fantasy, it's easier because many authors have used scientific references to create small or large details in their worlds. For example, Brandon Sanderson, who has a background in chemistry, used scientific principles to build his magic systems. Others invented how dragon breath works by using various flammable gases, while another author used scientific concepts to describe the evolution and characteristics of dragons.</p>
+<p>On the other hand, the stronger aspect can be found in science fiction. Many aerospace engineers or astrophysicists started because of their passion for space, which is a common theme in science fiction. Maybe there is less of this in fantasy, but there might still be a similar type of thinking. Contemporary fantasy is becoming richer and more intertwined with science fiction to the point where there are books where the boundaries are completely blurred. These types of books can provide inspiration and reflections, especially in scientific work. There is an idea of looking at texts, novels, for insights and reflections, mostly in science fiction, but there is still something worth exploring in the scientific field.</p>
+
+    
+  </p>
+    </div>
+  </section>
+    🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝🧝  
+
+<section id="about-us" style="margin-top: 50px;">
+  <div class="about-person">
+    <img src="../img/paolo.jpeg" alt="Person 1">
+    <h3>Paolo</h3>
+    <p>Academic background: Graduated in Magic Government studies, specialized in Counter Dark Magic Arts Interests: Sushi and Alchemy</p>
+  </div>
+
+  <div class="about-person">
+    <img src="../img/io.jpeg" alt="Person 2">
+    <h3>Erika</h3>
+    <p>Digital Humanities fairy, specializing in dark future predictions. Always angry.</p>
+  </div>
+
+  <div class="about-person">
+    <img src="../img/mondher.jpeg" alt="Person 3">
+    <h3>Mondher</h3>
+    <p>Graduated from the Vampire Academy, forever ravenous for blood</p>
+  </div>
+</section>
+</div>
+
+
+<!--- STOP HERE-->
+</main>
+
+<!--qua finisce il background-->
+
+<footer class="py-5 text-center text-body-secondary bg-body-tertiary position-fixed">
+  <p>Blog template built for <a href="https://getbootstrap.com/">Bootstrap</a> by <a href="https://twitter.com/mdo">@mdo</a>.</p>
+  <p class="mb-0">
+    <a href="#">Back to top</a>
+  </p>
+</footer>
+</div>
+<!-- THIS IS THE JS FILE-->
+<script src="../blog/javascriptgrah.js"></script>
+<script src="../assets/dist/js/bootstrap.bundle.min.js"></script>
+
+</body> 
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .error {
+        color: red;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.6.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-ca0148163fb8265ecbb01d237c877ba4"}, "mark": {"type": "bar", "color": "tomato"}, "encoding": {"x": {"field": "Author", "sort": "-y", "type": "nominal"}, "y": {"field": "Title Count", "type": "quantitative"}}, "height": 300, "title": "Top 10 Authors with the Most Title Count", "width": 600, "$schema": "https://vega.github.io/schema/vega-lite/v5.6.1.json", "datasets": {"data-ca0148163fb8265ecbb01d237c877ba4": [{"Author": "Terry Pratchett", "Title Count": 39}, {"Author": "Jim Butcher", "Title Count": 23}, {"Author": "Brandon Sanderson", "Title Count": 22}, {"Author": "Tamora Pierce", "Title Count": 20}, {"Author": "Rick Riordan", "Title Count": 19}, {"Author": "Robin Hobb", "Title Count": 16}, {"Author": "David Eddings", "Title Count": 15}, {"Author": "Robert Jordan", "Title Count": 13}, {"Author": "J.K. Rowling", "Title Count": 12}, {"Author": "Cassandra Clare", "Title Count": 11}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div class="error" style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
